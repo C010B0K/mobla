@@ -1,0 +1,40 @@
+name: serov_catalog
+description: "Flutter-оболочка «Кина и игр»: WebView над FastAPI-сервером с нативным share и виброоткликом."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Начиная с Flutter 3.47 виджеты Material живут в отдельном пакете
+  # material_ui (import 'package:flutter/material.dart' deprecated).
+  material_ui: ^1.13.0
+  share_plus: ^13.3.1
+  webview_flutter: ^4.14.1
+  # Импортируется напрямую для iOS-специфики (WebKit-параметры и
+  # свайп-навигация), поэтому объявляем явно, а не транзитивно.
+  webview_flutter_wkwebview: ^3.27.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: 0.14.4
+
+flutter:
+  uses-material-design: true
+
+# Брендированная иконка (источник — backend/make_icons.py, палитра walnut-tan,
+# вариант «Стопка постеров»). Перегенерация иконок приложения:
+#   1) .venv/Scripts/python.exe make_icons.py   (в backend — обновляет assets/icon)
+#   2) dart run flutter_launcher_icons          (в mobile — раскладывает по mipmap/Assets.xcassets)
+flutter_launcher_icons:
+  image_path: "assets/icon/icon-1024.png"
+  adaptive_icon_background: "#2b2216"
+  adaptive_icon_foreground: "assets/icon/icon-foreground.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
